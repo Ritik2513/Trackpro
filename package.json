@@ -1,0 +1,33 @@
+{
+  "name": "trackpro",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Multi-tenant affiliate tracking and performance marketing SaaS platform",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.34.7",
+  "engines": {
+    "node": ">=24.24.0 <25.0.0",
+    "pnpm": "10.34.7"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --if-present run dev",
+    "build": "pnpm -r --if-present run build",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.19.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Generated outputs
+dist/
+build/
+coverage/
+generated/
+.vite/
+.turbo/
+*.tsbuildinfo
+
+# Lockfiles
+pnpm-lock.yaml
+
+# Git metadata
+.git/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Generated test reports
+test-results/
+playwright-report/
+
+# Database migrations
+**/prisma/migrations/
+
+# Infrastructure state
+.terraform/
+*.tfstate
+*.tfstate.*
