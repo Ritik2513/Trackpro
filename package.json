@@ -18,7 +18,13 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:stop": "docker compose stop",
+    "infra:ps": "docker compose ps",
+    "infra:logs": "docker compose logs -f",
+    "infra:config": "docker compose config --quiet"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

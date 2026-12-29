@@ -1,0 +1,47 @@
+# Version control
+.git/
+.github/
+
+# Dependencies
+**/node_modules/
+.pnpm-store/
+
+# Build outputs
+**/dist/
+**/build/
+**/.vite/
+**/.turbo/
+**/*.tsbuildinfo
+
+# Environment files and credentials
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+**/*.pem
+**/*.key
+
+# Testing
+**/coverage/
+**/test-results/
+**/playwright-report/
+
+# Logs and temporary files
+**/*.log
+**/tmp/
+**/temp/
+**/.cache/
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Local infrastructure data
+.docker-data/
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+
+# Operating system
+**/.DS_Store
+**/Thumbs.db
