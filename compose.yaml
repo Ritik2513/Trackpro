@@ -10,11 +10,19 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
       POSTGRES_DB: ${POSTGRES_DB:-postgres}
 
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?Required}
+      COMMERCIAL_DB_PASSWORD: ${COMMERCIAL_DB_PASSWORD:?Required}
+      TRACKING_DB_PASSWORD: ${TRACKING_DB_PASSWORD:?Required}
+      CONVERSION_DB_PASSWORD: ${CONVERSION_DB_PASSWORD:?Required}
+      PAYOUT_DB_PASSWORD: ${PAYOUT_DB_PASSWORD:?Required}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD:?Required}
+
     ports:
-      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
 
     volumes:
       - postgres-data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres:/opt/trackpro/postgres:ro
 
     networks:
       - trackpro-network

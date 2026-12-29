@@ -24,7 +24,8 @@
     "infra:stop": "docker compose stop",
     "infra:ps": "docker compose ps",
     "infra:logs": "docker compose logs -f",
-    "infra:config": "docker compose config --quiet"
+    "infra:config": "docker compose config --quiet",
+    "infra:db:provision": "docker compose exec -T postgres sh /opt/trackpro/postgres/provision.sh"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
