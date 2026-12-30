@@ -153,6 +153,11 @@ Current milestone: Project initialization.
 
 Next milestone: Local infrastructure setup.
 
+## Local Development Infrastructure
+
+See [Local Infrastructure](docs/deployment/local-infrastructure.md)
+for setup instructions, infrastructure commands and configuration.
+
 ## License
 
 No open-source license has been granted.
