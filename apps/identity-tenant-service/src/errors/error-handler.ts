@@ -1,16 +1,10 @@
-
 import type { ErrorRequestHandler } from "express";
 
 import { ZodError } from "zod";
 
 import { AppError } from "../errors/app-error.js";
 
-export const errorHandler: ErrorRequestHandler = (
-  error: unknown,
-  req,
-  res,
-  next,
-): void => {
+export const errorHandler: ErrorRequestHandler = (error: unknown, req, res, next): void => {
   if (res.headersSent) {
     next(error);
     return;

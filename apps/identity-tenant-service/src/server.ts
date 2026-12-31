@@ -12,29 +12,22 @@ let shuttingDown = false;
 
 const app = createApp(env, logger, () => ready);
 
-const server: Server = app.listen(
-  env.PORT,
-  env.HOST,
-  () => {
-    ready = true;
+const server: Server = app.listen(env.PORT, env.HOST, () => {
+  ready = true;
 
-    logger.info(
-      {
-        host: env.HOST,
-        port: env.PORT,
-      },
-      "HTTP server started",
-    );
-  },
-);
+  logger.info(
+    {
+      host: env.HOST,
+      port: env.PORT,
+    },
+    "HTTP server started",
+  );
+});
 
 server.on("error", (error) => {
   ready = false;
 
-  logger.fatal(
-    { err: error },
-    "HTTP server failed",
-  );
+  logger.fatal({ err: error }, "HTTP server failed");
 
   process.exit(1);
 });
@@ -47,10 +40,7 @@ function shutdown(signal: string): void {
   shuttingDown = true;
   ready = false;
 
-  logger.info(
-    { signal },
-    "Graceful shutdown initiated",
-  );
+  logger.info({ signal }, "Graceful shutdown initiated");
 
   const forceShutdown = setTimeout(() => {
     logger.fatal("Graceful shutdown timed out");
@@ -66,10 +56,7 @@ function shutdown(signal: string): void {
     clearTimeout(forceShutdown);
 
     if (error) {
-      logger.error(
-        { err: error },
-        "HTTP server shutdown failed",
-      );
+      logger.error({ err: error }, "HTTP server shutdown failed");
 
       process.exit(1);
     }
