@@ -158,6 +158,31 @@ Next milestone: Local infrastructure setup.
 See [Local Infrastructure](docs/deployment/local-infrastructure.md)
 for setup instructions, infrastructure commands and configuration.
 
+## Backend Development
+
+Start local infrastructure:
+
+    pnpm infra:up
+
+Start the Identity and Tenant Service:
+
+    pnpm --filter @trackpro/identity-tenant-service dev
+
+Health endpoints:
+
+- GET http://127.0.0.1:4001/health/live
+- GET http://127.0.0.1:4001/health/ready
+
+Run workspace tests:
+
+    pnpm test
+
+Run engineering quality checks:
+
+    pnpm check
+    pnpm test
+    pnpm build
+
 ## License
 
 No open-source license has been granted.
