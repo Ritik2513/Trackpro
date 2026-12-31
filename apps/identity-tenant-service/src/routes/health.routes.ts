@@ -1,10 +1,6 @@
-
 import { Router } from "express";
 
-export function createHealthRouter(
-  serviceName: string,
-  isReady: () => boolean,
-):Router {
+export function createHealthRouter(serviceName: string, isReady: () => boolean): Router {
   const router = Router();
 
   router.get("/live", (_req, res) => {
